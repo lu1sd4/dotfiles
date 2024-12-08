@@ -1,0 +1,308 @@
+# window borders for gaps
+for_window [class=".*"] border pixel 1
+
+# floating terminal
+for_window [class="Alacritty" instance="floating"] floating enable 
+for_window [class="floating"] floating enable 
+
+# launcher terminal
+for_window [title="^launcher$"] floating enable, border pixel
+
+# gaps
+# no gaps one window
+smart_borders on
+
+# win key
+set $mod Mod4
+
+# alt
+set $mod2 Mod1
+
+# other variables used in this config file
+# $TERMINAL and others defined in ~/.zsh/vars.zsh
+
+set $shell zsh
+set $term --no-startup-id $TERMINAL
+set $term_float --no-startup-id $TERMINAL -o window.dimensions.lines=40 -o window.dimensions.columns=120
+set $shutdown sudo -A shutdown -h now
+set $reboot sudo -A reboot
+
+font pango:FuraCode Nerd Font 12px
+
+# colors
+
+# catppuccin macchiato
+# https://github.com/catppuccin/i3/blob/main/themes/catppuccin-macchiato
+set $rosewater #f4dbd6
+set $flamingo #f0c6c6
+set $pink #f5bde6
+set $mauve #c6a0f6
+set $red #ed8796
+set $maroon #ee99a0
+set $peach #f5a97f
+set $yellow #eed49f
+set $green #a6da95
+set $teal #8bd5ca
+set $sky #91d7e3
+set $sapphire #7dc4e4
+set $blue #8aadf4
+set $lavender #b7bdf8
+set $text #cad3f5
+set $subtext1 #b8c0e0
+set $subtext0 #a5adcb
+set $overlay2 #939ab7
+set $overlay1 #8087a2
+set $overlay0 #6e738d
+set $surface2 #5b6078
+set $surface1 #494d64
+set $surface0 #363a4f
+set $base #24273a
+set $mantle #1e2030
+set $crust #181926
+
+set $transparent #00000000
+set $white #FFFFFF
+
+# target                 title     bg    text   indicator  border
+client.focused           $lavender $base $text  $rosewater $lavender
+client.focused_inactive  $overlay0 $base $text  $rosewater $overlay0
+client.unfocused         $overlay0 $base $text  $rosewater $overlay0
+client.urgent            $peach    $base $peach $overlay0  $peach
+client.placeholder       $overlay0 $base $text  $overlay0  $overlay0
+client.background        $base
+
+# startup applications
+
+# wallpaper and color scheme
+exec_always --no-startup-id xrdb -merge ~/.macchiato.Xresources
+exec_always --no-startup-id feh --bg-fill --randomize ~/.wallpapers/*
+
+# hide mouse
+exec --no-startup-id unclutter
+
+# dunst for notifications
+exec --no-startup-id dunst
+
+# bindings
+
+# non-letter bindings
+
+# mouse+$mod to drag floating windows with the mouse
+floating_modifier $mod
+
+# start a terminal
+## 'mess' tmux session with $mod+Return (+Shift for floating terminal)
+bindsym $mod+Return exec $term -e $shell -c "tmux attach -t mess > /dev/null || tmux new -s mess"
+bindsym $mod+Shift+Return exec $term_float --class floating -e $shell -c "tmux attach -t mess > /dev/null || tmux new -s mess"
+## 'neat' tmux session with $mod+Control+Return (+Shift for floating terminal)
+bindsym $mod+Control+Return exec $term -e $shell -c "tmux attach -t neat > /dev/null || tmux new -s neat"
+bindsym $mod+Control+Shift+Return exec $term_float --class floating -e $shell -c "tmux attach -t neat > /dev/null || tmux new -s neat"
+## 'code' tmux session
+bindsym $mod+Shift+B exec $term -e $shell -c "tmux attach -t code > /dev/null || tmux new -s code"
+
+# toggle tiling / floating
+bindsym $mod+Shift+space floating toggle
+
+# change focus between tiling / floating windows
+bindsym $mod+space focus mode_toggle
+
+# reboot the system
+bindsym $mod+shift+BackSpace exec --no-startup-id prompt "Reboot?" "$reboot"
+
+# arrow keys
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+bindsym $mod+h focus left
+bindsym $mod+j focus down
+bindsym $mod+k focus up
+bindsym $mod+l focus right
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
+
+# letter bindings
+
+# kill focused window
+bindsym $mod+Shift+q kill
+
+# setup network
+bindsym $mod+Shift+w exec $term_float --class floating -e $shell -c nmtui
+
+# file browser
+bindsym $mod+Shift+f exec $term_float --class floating -e $shell -c $FILE
+
+# manage audio
+bindsym $mod+Shift+v exec $term_float --class floating -e $shell -c pulsemixer
+
+# start program launcher
+set $launcher dmenu_path | fzf --info=hidden --layout=reverse --no-scrollbar | xargs i3-msg exec
+bindsym $mod+d exec $term --config-file ~/.config/alacritty/launcher.toml -o window.dimensions.lines=10 -o window.dimensions.columns=40 --title 'launcher' -e $shell -c "$launcher"
+
+# shortcuts launcher
+set $shortcut_launcher stest -flx $HOME/.shortcuts | fzf --info=hidden --layout=reverse --no-scrollbar | awk -v DIR=$HOME/.shortcuts/ '{ print DIR\$1 }' | xargs i3-msg exec
+bindsym $mod+s exec $term --config-file ~/.config/alacritty/launcher.toml -o window.dimensions.lines=10 -o window.dimensions.columns=40 --title 'launcher' -e $shell -c "$shortcut_launcher"
+
+# launch spotify
+bindsym $mod+Shift+s exec --no-startup-id spotify
+
+# switch split orientation
+bindsym $mod+t split toggle
+
+# enter fullscreen mode for the focused container
+bindsym $mod+f fullscreen toggle
+
+# change container layout (tabbed, toggle split)
+bindsym $mod+e layout toggle split
+bindsym $mod+w layout tabbed
+
+# focus the parent container
+bindsym $mod+a focus parent
+
+# reload the configuration file
+bindsym $mod+Shift+c reload
+
+# restart i3 inplace (preserves your layout/session, can be used to upgrade i3)
+bindsym $mod+Shift+r restart
+
+# exit i3 (logs you out of your X session)
+bindsym $mod+Shift+e exec "i3-nagbar -t warning -m 'You pressed the exit shortcut. Do you really want to exit i3? This will end your X session.' -b 'Yes, exit i3' 'i3-msg exit'"
+
+# change keyboard layout TODO
+bindsym $mod+Shift+k exec ~/.local/bin/list_prompt.py ~/.config/prompts/keyboard.yml
+
+# Move workspace
+bindsym $mod+m move workspace to output next
+
+# enter resize mode
+bindsym $mod+r mode "resize"
+
+# resize window (you can also use the mouse for that)
+mode "resize" {
+        bindsym j resize shrink width 10 px or 10 ppt
+        bindsym k resize grow height 10 px or 10 ppt
+        bindsym l resize shrink height 10 px or 10 ppt
+        bindsym ntilde resize grow width 10 px or 10 ppt
+
+        # same bindings, but for the arrow keys
+        bindsym Left resize shrink width 10 px or 10 ppt
+        bindsym Down resize grow height 10 px or 10 ppt
+        bindsym Up resize shrink height 10 px or 10 ppt
+        bindsym Right resize grow width 10 px or 10 ppt
+
+        # back to normal: Enter or Escape
+        bindsym Return mode "default"
+        bindsym Escape mode "default"
+}
+
+bindsym $mod+z gaps outer current plus 5
+bindsym $mod+Shift+z gaps outer current minus 5
+bindsym $mod+n gaps inner current plus 5
+bindsym $mod+Shift+n gaps inner current minus 5
+
+bindsym $mod+x exec --no-startup-id playerctl pause ; exec --no-startup-id lock
+bindsym $mod+Shift+x exec --no-startup-id prompt "Shutdown?" "$shutdown"
+
+bindsym $mod+c exec --no-startup-id $EDITOR
+
+bindsym $mod+b exec --no-startup-id $term --class floating -e $shell -c bluetoothctl
+
+# workspace variables
+set $ws1 "1"
+set $ws2 "2"
+set $ws3 "3"
+set $ws4 "4"
+set $ws5 "5"
+set $ws6 "6"
+set $ws7 "7"
+set $ws8 "8"
+set $ws9 "9"
+set $ws10 "10"
+set $ws11 "11"
+set $ws12 "12"
+set $ws13 "13"
+set $ws14 "14"
+set $ws15 "15"
+set $ws16 "16"
+set $ws17 "17"
+set $ws18 "18"
+set $ws19 "19"
+set $ws20 "20"
+
+
+# switch to workspace
+bindsym $mod+1		workspace $ws1
+bindsym $mod+2		workspace $ws2
+bindsym $mod+3		workspace $ws3
+bindsym $mod+4		workspace $ws4
+bindsym $mod+5		workspace $ws5
+bindsym $mod+6		workspace $ws6
+bindsym $mod+7		workspace $ws7
+bindsym $mod+8		workspace $ws8
+bindsym $mod+9		workspace $ws9
+bindsym $mod+0		workspace $ws10
+bindsym $mod+Control+1		workspace $ws11
+bindsym $mod+Control+2		workspace $ws12
+bindsym $mod+Control+3		workspace $ws13
+bindsym $mod+Control+4		workspace $ws14
+bindsym $mod+Control+5		workspace $ws15
+bindsym $mod+Control+6		workspace $ws16
+bindsym $mod+Control+7		workspace $ws17
+bindsym $mod+Control+8		workspace $ws18
+bindsym $mod+Control+9		workspace $ws19
+bindsym $mod+Control+0		workspace $ws20
+
+# move focused container to workspace
+bindsym $mod+Shift+1 move container to workspace $ws1
+bindsym $mod+Shift+2 move container to workspace $ws2
+bindsym $mod+Shift+3 move container to workspace $ws3
+bindsym $mod+Shift+4 move container to workspace $ws4
+bindsym $mod+Shift+5 move container to workspace $ws5
+bindsym $mod+Shift+6 move container to workspace $ws6
+bindsym $mod+Shift+7 move container to workspace $ws7
+bindsym $mod+Shift+8 move container to workspace $ws8
+bindsym $mod+Shift+9 move container to workspace $ws9
+bindsym $mod+Shift+0 move container to workspace $ws10
+bindsym $mod+Control+Shift+1 move container to workspace $ws11
+bindsym $mod+Control+Shift+2 move container to workspace $ws12
+bindsym $mod+Control+Shift+3 move container to workspace $ws13
+bindsym $mod+Control+Shift+4 move container to workspace $ws14
+bindsym $mod+Control+Shift+5 move container to workspace $ws15
+bindsym $mod+Control+Shift+6 move container to workspace $ws16
+bindsym $mod+Control+Shift+7 move container to workspace $ws17
+bindsym $mod+Control+Shift+8 move container to workspace $ws18
+bindsym $mod+Control+Shift+9 move container to workspace $ws19
+bindsym $mod+Control+Shift+0 move container to workspace $ws20
+
+# special keys
+
+# media keys
+bindsym $mod+p exec --no-startup-id playerctl play-pause
+bindsym $mod+minus exec --no-startup-id playerctl next
+bindsym $mod+period exec --no-startup-id playerctl pŕevious
+
+bindsym XF86AudioPlay exec --no-startup-id playerctl play-pause
+bindsym XF86AudioNext exec --no-startup-id playerctl next
+bindsym XF86AudioPrev exec playerctl pŕevious
+
+# volume keys
+bindsym XF86AudioRaiseVolume exec --no-startup-id pulsemixer --change-volume +5
+bindsym XF86AudioLowerVolume exec --no-startup-id pulsemixer --change-volume -5
+bindsym XF86AudioMute exec --no-startup-id pulsemixer --toggle-mute
+
+# screen brightness
+bindsym XF86MonBrightnessUp exec --no-startup-id light -A 10 # increase screen brightness
+bindsym XF86MonBrightnessDown exec --no-startup-id light -U 10 # decrease screen brightness
+
+# Screenshots
+bindsym Print --release exec "scrot -s /tmp/screenshot-$(date +%F_%T).png -e 'xclip -selection c -t image/png < $f'"
+bindsym $mod+Shift+s --release exec "scrot -s /tmp/screenshot-$(date +%F_%T).png -e 'xclip -selection c -t image/png < $f'"
+bindsym Shift+Print exec "scrot /tmp/screenshot-$(date +%F_%T).png -e 'xclip -selection c -t image/png < $f'"
+
+# Layout stuff
+exec --no-startup-id autorandr --change
+
+# bar
+exec_always --no-startup-id ~/.config/i3/startup

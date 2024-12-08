@@ -1,0 +1,33 @@
+[general]
+import = ["~/.config/alacritty/themes/catppuccin-macchiato.toml"]
+
+[env]
+TERM = "xterm-256color"
+
+[font]
+size = 6.5
+
+[font.bold]
+family = "Terminess Nerd Font Mono"
+style = "Bold"
+
+[font.bold_italic]
+family = "Terminess Nerd Font Mono"
+style = "Bold Italic"
+
+[font.italic]
+family = "Terminess Nerd Font Mono"
+style = "Italic"
+
+[font.normal]
+family = "Terminess Nerd Font Mono"
+style = "Regular"
+
+[terminal.shell]
+program = "/usr/bin/zsh"
+
+[window.padding]
+x = 10
+y = 10
+
+[terminal]

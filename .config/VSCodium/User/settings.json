@@ -1,0 +1,44 @@
+{
+  "workbench.colorTheme": "Catppuccin Macchiato",
+  "editor.fontFamily": "'Terminess Nerd Font Mono', 'monospace', monospace",
+  "editor.fontSize": 14,
+  "editor.lineHeight": 1.2,
+  "editor.letterSpacing": 1,
+  "editor.tabSize": 2,
+  "editor.detectIndentation": false,
+  "catppuccin.accentColor": "flamingo",
+  "catppuccin.bracketMode": "monochromatic",
+  "catppuccin.italicComments": false,
+  "catppuccin.italicKeywords": false,
+  "terminal.integrated.fontFamily": "'Terminess Nerd Font Mono', 'monospace', monospace",
+  "terminal.integrated.fontSize": 14,
+  "terminal.integrated.letterSpacing": 2,
+  "terminal.integrated.customGlyphs": false,
+  "terminal.integrated.defaultProfile.linux": "zsh (login)",
+  "terminal.integrated.profiles.linux": {
+    "bash": {
+      "path": "bash",
+      "icon": "terminal-bash"
+    },
+    "zsh": {
+      "path": "zsh"
+    },
+    "zsh (login)": {
+      "path": "zsh",
+      "args": [
+        "-l"
+      ]
+    },
+    "fish": {
+      "path": "fish"
+    },
+    "tmux": {
+      "path": "tmux",
+      "icon": "terminal-tmux"
+    },
+    "pwsh": {
+      "path": "pwsh",
+      "icon": "terminal-powershell"
+    }
+  },
+}
