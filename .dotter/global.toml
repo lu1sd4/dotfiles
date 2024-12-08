@@ -1,0 +1,28 @@
+[helpers]
+
+[default]
+depends = []
+
+[default.files]
+".config/alacritty" = "~/.config/alacritty"
+".config/dunst" = "~/.config/dunst"
+".config/i3" = "~/.config/i3"
+".config/polybar" = "~/.config/polybar"
+".config/prompts" = "~/.config/prompts"
+".config/sioyek" = "~/.config/sioyek"
+".config/VSCodium/User/settings.json" = "~/.config/VSCodium/User/settings.json"
+".config/catppuccin-macchiato.yml" = "~/.config/catppuccin-macchiato.yml"
+".config/starship.toml" = "~/.config/starship.toml"
+".install" = "~/.install"
+".local/bin" = "~/.local/bin"
+".wallpapers" = "~/.wallpapers"
+".zsh" = "~/.zsh"
+".macchiato.Xresources" = "~/.macchiato.Xresources"
+".tmux.conf" = "~/.tmux.conf"
+".xinitrc" = "~/.xinitrc"
+".zlogin" = "~/.zlogin"
+".zprofile" = "~/.zprofile"
+".zshrc" = "~/.zshrc"
+
+[settings]
+default_target_type = "automatic"
