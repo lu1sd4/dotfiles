@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -uo pipefail
+
+VPN=${VPN_SCRIPT:-$HOME/.local/bin/vpn-random.py}
+
+sel=$("$VPN" --list | fzf --info=hidden --layout=reverse --no-scrollbar --prompt='vpn> ' --no-multi) || exit 0
+[[ -n ${sel:-} ]] || exit 0
+
+if ! "$VPN" --pick "$sel"; then
+  echo
+  read -rsn1 -p 'Failed. Press any key to close...'
+fi

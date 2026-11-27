@@ -13,6 +13,7 @@ depends = []
 ".config/VSCodium/User/settings.json" = "~/.config/VSCodium/User/settings.json"
 ".config/catppuccin-macchiato.yml" = "~/.config/catppuccin-macchiato.yml"
 ".config/starship.toml" = "~/.config/starship.toml"
+".config/yazi" = "~/.config/yazi"
 ".install" = "~/.install"
 ".local/bin" = "~/.local/bin"
 ".wallpapers" = "~/.wallpapers"

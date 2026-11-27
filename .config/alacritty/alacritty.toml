@@ -5,21 +5,25 @@ import = ["~/.config/alacritty/themes/catppuccin-macchiato.toml"]
 TERM = "xterm-256color"
 
 [font]
-size = 6.5
+size = 12 
 
 [font.bold]
+#family = "CommitMonoLight Nerd Font Mono"
 family = "Terminess Nerd Font Mono"
 style = "Bold"
 
 [font.bold_italic]
+#family = "CommitMonoLight Nerd Font Mono"
 family = "Terminess Nerd Font Mono"
 style = "Bold Italic"
 
 [font.italic]
+#family = "CommitMonoLight Nerd Font Mono"
 family = "Terminess Nerd Font Mono"
 style = "Italic"
 
 [font.normal]
+#family = "CommitMonoLight Nerd Font Mono"
 family = "Terminess Nerd Font Mono"
 style = "Regular"
 

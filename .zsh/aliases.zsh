@@ -13,4 +13,4 @@ alias pacman-fzf-remote="pacman -Slq | fzf --preview 'pacman -Si {}' --layout=re
 alias yeet='sudo pacman -Rns'
 alias y='xclip -i -selection clipboard'
 alias p='xclip -o -selection clipboard'
-alias reflect='sudo reflector --country France --country Germany --country Netherlands --country Belgium --country Spain --country Italy -l 12 -n 10 -p https --cache-timeout 5 --threads 2 --verbose --sort rate --save /etc/pacman.d/mirrorlist && cat /etc/pacman.d/mirrorlist'
+alias reflect='sudo reflector --country France,Germany,Netherlands,Belgium,Switzerland --protocol https --age 12 --latest 25 --sort rate --number 10 --threads 8 --verbose --save /etc/pacman.d/mirrorlist && cat /etc/pacman.d/mirrorlist'

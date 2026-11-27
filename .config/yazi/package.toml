@@ -1,0 +1,7 @@
+[[plugin.deps]]
+use = "Geronfir/bifold"
+rev = "8575a61"
+hash = "55e8e2925dc4ca91eabb2e87a5d48c7f"
+
+[flavor]
+deps = []

@@ -1,9 +1,5 @@
 {
-  "workbench.colorTheme": "Catppuccin Macchiato",
-  "editor.fontFamily": "'Terminess Nerd Font Mono', 'monospace', monospace",
-  "editor.fontSize": 14,
-  "editor.lineHeight": 1.2,
-  "editor.letterSpacing": 1,
+  "editor.fontFamily": "'Terminess Nerd Font Mono'",
   "editor.tabSize": 2,
   "editor.detectIndentation": false,
   "catppuccin.accentColor": "flamingo",
@@ -11,8 +7,6 @@
   "catppuccin.italicComments": false,
   "catppuccin.italicKeywords": false,
   "terminal.integrated.fontFamily": "'Terminess Nerd Font Mono', 'monospace', monospace",
-  "terminal.integrated.fontSize": 14,
-  "terminal.integrated.letterSpacing": 2,
   "terminal.integrated.customGlyphs": false,
   "terminal.integrated.defaultProfile.linux": "zsh (login)",
   "terminal.integrated.profiles.linux": {
@@ -41,4 +35,89 @@
       "icon": "terminal-powershell"
     }
   },
+  "workbench.navigationControl.enabled": false,
+  "workbench.layoutControl.enabled": false,
+  "workbench.browser.showInTitleBar": false,
+  "window.commandCenter": false,
+  "window.menuBarVisibility": "toggle",
+  "workbench.editor.useModal": "off",
+  "window.customTitleBarVisibility": "never",
+  "window.titleBarStyle": "native",
+  "terminal.integrated.fontSize": 12,
+  "workbench.colorTheme": "Catppuccin Mocha",
+  "calmppuccin.profiles": {
+    "Default": {
+      "fontStyleOverrides": {
+        "macchiato": {
+          "commentFontStyle": "none",
+          "typeFontStyle": "none",
+          "namespaceAttributeFontStyle": "none",
+          "annotationFontStyle": "none",
+          "decoratorFontStyle": "none",
+          "directiveFontStyle": "none",
+          "enumMemberFontStyle": "none",
+          "propertyReadOnlyFontStyle": "none",
+          "variableMutableFontStyle": "none",
+          "extensionMethodFontStyle": "none",
+          "delegateFontStyle": "none",
+          "eventFontStyle": "none",
+          "parameterFontStyle": "none",
+          "stringVerbatimFontStyle": "none",
+          "typeAliasFontStyle": "none"
+        }
+      }
+    },
+    "No italic": {
+      "fontStyleOverrides": {
+        "macchiato": {
+          "commentFontStyle": "none",
+          "typeFontStyle": "none",
+          "namespaceAttributeFontStyle": "none",
+          "annotationFontStyle": "none",
+          "decoratorFontStyle": "none",
+          "directiveFontStyle": "none",
+          "enumMemberFontStyle": "none",
+          "propertyReadOnlyFontStyle": "none",
+          "variableMutableFontStyle": "none",
+          "extensionMethodFontStyle": "none",
+          "delegateFontStyle": "none",
+          "eventFontStyle": "none",
+          "parameterFontStyle": "none",
+          "stringVerbatimFontStyle": "none",
+          "typeAliasFontStyle": "none"
+        }
+      }
+    }
+  },
+  "calmppuccin.activeProfile": "No italic",
+  "editor.renderWhitespace": "all",
+  "editor.experimentalWhitespaceRendering": "font",
+  "editor.fontLigatures": false,
+  "calmppuccin.fontStyleOverrides": {},
+  "workbench.activityBar.compact": true,
+  "editor.fontWeight": "1",
+  "workbench.editor.enablePreview": false,
+  "editor.rulers": [
+    100
+  ],
+  "explorer.fileNesting.patterns": {
+    "*.ts": "${capture}.js",
+    "*.js": "${capture}.js.map, ${capture}.min.js, ${capture}.d.ts",
+    "*.jsx": "${capture}.js",
+    "*.tsx": "${capture}.ts",
+    "tsconfig.json": "tsconfig.*.json",
+    "package.json": "package-lock.json, yarn.lock, pnpm-lock.yaml, bun.lockb, bun.lock",
+    "*.sqlite": "${capture}.${extname}-*",
+    "*.db": "${capture}.${extname}-*",
+    "*.sqlite3": "${capture}.${extname}-*",
+    "*.db3": "${capture}.${extname}-*",
+    "*.sdb": "${capture}.${extname}-*",
+    "*.s3db": "${capture}.${extname}-*"
+  },
+  "jupyter.askForKernelRestart": false,
+  "jupyter.interactiveWindow.creationMode": "perFile",
+  "chat.editor.fontWeight": "",
+  "terminal.integrated.lineHeight": 0,
+  "editor.fontSize": 12,
+  "editor.inlayHints.enabled": "off"
 }

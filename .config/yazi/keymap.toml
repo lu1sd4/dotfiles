@@ -1,0 +1,11 @@
+[mgr]
+prepend_keymap = [
+    { on = "\\", run = "plugin bifold bf_toggle", desc = "Bifold: toggle split tabs mode" },
+    { on = "<Tab>", run = "plugin bifold bf_switch_tab", desc = "Bifold: switch to the other pane" },
+    { on = "<F5>", run = [ "escape --visual", "plugin bifold bf_copy" ], desc = "Bifold: copy to the other pane" },
+    { on = "<F6>", run = [ "escape --visual", "plugin bifold bf_move" ], desc = "Bifold: move to the other pane" },
+    { on = "b", run = "plugin bifold bf_preview", desc = "Bifold: toggle preview pane" },
+    { on = "F", run = "plugin bifold bf_flip", desc = "Bifold: flip side-by-side/top-bottom" },
+    { on = "<C-Left>", run = "plugin bifold bf_resize -5", desc = "Bifold: shrink active pane" },
+    { on = "<C-Right>", run = "plugin bifold bf_resize 5", desc = "Bifold: grow active pane" },
+]

@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+bluetoothctl show | grep -q "Powered: yes" || bluetoothctl power on >/dev/null
+
+connected=$(bluetoothctl devices Connected | awk '{print $2}')
+
+choice=$(bluetoothctl devices Paired | while read -r _ mac name; do
+  if grep -q "$mac" <<< "$connected"; then
+    printf '%s ● %s (connected)\n' "$mac" "$name"
+  else
+    printf '%s ○ %s\n' "$mac" "$name"
+  fi
+done | fzf --info=hidden --layout=reverse --no-scrollbar --with-nth=2.. --prompt="bt> ")
+
+[ -z "$choice" ] && exit 0
+mac=${choice%% *}
+
+if grep -q "$mac" <<< "$connected"; then
+  action=disconnect
+else
+  action=connect
+fi
+
+setsid -f sh -c "bluetoothctl $action $mac >/dev/null && notify-send 'Bluetooth' '${action}ed: ${choice#* ? }' || notify-send 'Bluetooth' '$action failed'"
